@@ -65,7 +65,7 @@ def main():
     offered = next(s for widget in manifest["widget"] for s in widget.get("setting", [])
                    if s["key"] == "vendor")["options"]
     catalog = json.loads(cli("vendors", "--json"))["vendors"]
-    expected = json.loads((REPO_ROOT / "tests/fixtures/ai_usagebar_1_47_catalog.json").read_text())
+    expected = json.loads((REPO_ROOT / "tests/fixtures/ai_usagebar_1_58_catalog.json").read_text())
     ids = {entry["id"] for entry in catalog}
     assert ids == {entry["id"] for entry in expected}, "CLI provider catalog changed: review compatibility"
     assert ids <= {option["value"] for option in offered}, "provider selector misses CLI providers"
